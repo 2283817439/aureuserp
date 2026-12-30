@@ -12,6 +12,12 @@ ARG ADMIN_PASSWORD=password
 ENV DEBIAN_FRONTEND=noninteractive
 ENV TZ=UTC
 
+# Use China mirrors: archive.ubuntu.com is unreachable/slow from CN networks.
+RUN sed -i 's|http://archive.ubuntu.com/ubuntu/|http://mirrors.aliyun.com/ubuntu/|g; s|http://security.ubuntu.com/ubuntu/|http://mirrors.aliyun.com/ubuntu/|g' \
+        /etc/apt/sources.list.d/ubuntu.sources \
+    && printf 'Acquire::Retries "3";\nAcquire::http::Timeout "30";\nAcquire::https::Timeout "30";\n' \
+        > /etc/apt/apt.conf.d/80-retries
+
 RUN apt-get update && apt-get install -y \
         apt-transport-https \
         ca-certificates \
@@ -20,7 +26,10 @@ RUN apt-get update && apt-get install -y \
         gnupg \
         software-properties-common \
         unzip \
-    && add-apt-repository ppa:ondrej/php -y \
+        xz-utils \
+    && (add-apt-repository ppa:ondrej/php -y \
+        || add-apt-repository ppa:ondrej/php -y \
+        || add-apt-repository ppa:ondrej/php -y) \
     && apt-get update && apt-get install -y \
         imagemagick \
         libmagickwand-dev \
@@ -47,9 +56,9 @@ RUN apt-get update && apt-get install -y \
         php-pear \
     && rm -rf /var/lib/apt/lists/*
 
-RUN pecl channel-update pecl.php.net \
+RUN (pecl channel-update pecl.php.net || pecl channel-update pecl.php.net || true) \
     && mkdir -p /tmp/imagick-build && cd /tmp/imagick-build \
-    && pecl download imagick \
+    && (pecl download imagick || pecl download imagick || pecl download imagick) \
     && tar xzf imagick-*.tgz \
     && cd imagick-*/ \
     && phpize${PHP_VERSION} \
@@ -60,9 +69,13 @@ RUN pecl channel-update pecl.php.net \
     && phpenmod -v ${PHP_VERSION} imagick \
     && rm -rf /tmp/imagick-build
 
-RUN curl -fsSL https://deb.nodesource.com/setup_${NODE_VERSION}.x | bash - \
-    && apt-get install -y nodejs \
-    && rm -rf /var/lib/apt/lists/*
+# Node.js from npmmirror (deb.nodesource.com is slow from CN networks).
+RUN NODE_FILE=$(curl -fsSL --retry 3 https://npmmirror.com/mirrors/node/latest-v${NODE_VERSION}.x/SHASUMS256.txt \
+        | grep -o "node-v[0-9.]*-linux-x64.tar.xz" | head -1) \
+    && curl -fsSL --retry 3 "https://npmmirror.com/mirrors/node/latest-v${NODE_VERSION}.x/${NODE_FILE}" -o /tmp/node.tar.xz \
+    && tar -xJf /tmp/node.tar.xz -C /usr/local --strip-components=1 \
+    && rm /tmp/node.tar.xz \
+    && node -v && npm -v
 
 RUN apt-get purge -y php${PHP_VERSION}-dev php-pear \
     && apt-get autoremove -y \
@@ -73,6 +86,7 @@ COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 WORKDIR /var/www/aureuserp
 
 RUN git clone --depth 1 --branch ${APP_REF} ${REPO_URL} . \
+    && composer config -g repo.packagist composer https://mirrors.aliyun.com/composer/ \
     && composer install \
         --no-dev \
         --no-interaction \
@@ -96,7 +110,9 @@ RUN cp .env.example .env \
     && sed -i 's/^# *DB_PASSWORD=.*/DB_PASSWORD=aureus/' .env \
     && sed -i 's|^APP_URL=.*|APP_URL=http://localhost|' .env
 
-RUN npm ci --no-audit --no-fund \
+RUN npm config set registry https://registry.npmmirror.com \
+    && npm config set replace-registry-host always \
+    && npm ci --no-audit --no-fund \
     && npm run build \
     && rm -rf node_modules /root/.npm \
     && php artisan package:discover --ansi \
@@ -132,8 +148,10 @@ RUN chown -R www-data:www-data /var/www/aureuserp /var/log/aureus \
 COPY entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod +x /usr/local/bin/entrypoint.sh
 
-RUN apt-get purge -y git nodejs \
+RUN apt-get purge -y git \
     && apt-get autoremove -y \
+    && rm -rf /usr/local/lib/node_modules /usr/local/bin/node /usr/local/bin/npm \
+        /usr/local/bin/npx /usr/local/bin/corepack \
     && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 
 
