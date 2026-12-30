@@ -17,11 +17,13 @@ return [
         'validate' => [
             'quantity-rounding-mismatch' => '产品“:product”的已完成数量不符合计量单位“:unit”定义的舍入精度。请更改已完成数量或计量单位的舍入精度。',
             'no-negative-quantities'     => '不允许负数量',
-            'missing-lot-serial-number'  => '您需要为产品提供批次/序列号：\\n:products',
+            'missing-lot-serial-number'  => '您需要为产品提供批次/序列号：
+:products',
         ],
 
         'run-procurement' => [
-            'no-rule-found'      => '未找到在“:location”补货“:product”的规则。\\n请检查该产品的路线配置。',
+            'no-rule-found'      => '未找到在“:location”补货“:product”的规则。
+请检查该产品的路线配置。',
             'no-source-location' => '库存规则未定义来源库位：:name！',
             'no-vendor-price'    => '没有匹配的供应商价格可为产品 :product 生成采购订单（未定义供应商、未达到最小数量、日期无效等）。请打开产品表单并完善供应商列表。',
         ],

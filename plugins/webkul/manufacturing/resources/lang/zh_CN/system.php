@@ -3,8 +3,12 @@
 return [
     'manufacturing-manager' => [
         'unplan-order' => [
-            'work-orders-already-done'    => '部分工单已完成，因此无法取消计划此生产订单。\\n\\n浪费掉所有这些进度实在可惜，对吧？',
-            'work-orders-already-started' => '部分工单已开始，因此无法取消计划此生产订单。\\n\\n浪费掉所有这些进度实在可惜，对吧？',
+            'work-orders-already-done'    => '部分工单已完成，因此无法取消计划此生产订单。
+
+浪费掉所有这些进度实在可惜，对吧？',
+            'work-orders-already-started' => '部分工单已开始，因此无法取消计划此生产订单。
+
+浪费掉所有这些进度实在可惜，对吧？',
         ],
     ],
 
