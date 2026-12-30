@@ -83,6 +83,10 @@ RUN git clone --depth 1 --branch ${APP_REF} ${REPO_URL} . \
 
 RUN cp .env.example .env \
     && sed -i 's/^APP_DEBUG=.*/APP_DEBUG=false/' .env \
+    && sed -i 's/^APP_LOCALE=.*/APP_LOCALE=zh_CN/' .env \
+    && sed -i 's/^APP_FALLBACK_LOCALE=.*/APP_FALLBACK_LOCALE=en/' .env \
+    && sed -i 's|^APP_TIMEZONE=.*|APP_TIMEZONE=Asia/Shanghai|' .env \
+    && sed -i 's/^APP_CURRENCY=.*/APP_CURRENCY=CNY/' .env \
     && sed -i 's/^DB_CONNECTION=.*/DB_CONNECTION=mysql/' .env \
     && sed -i 's/^CACHE_STORE=.*/CACHE_STORE=file/' .env \
     && sed -i 's/^# *DB_HOST=.*/DB_HOST=127.0.0.1/' .env \

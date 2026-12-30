@@ -1,0 +1,97 @@
+<?php
+
+return [
+    'title' => '日记账分录行',
+
+    'navigation' => [
+        'title' => '日记账分录行',
+    ],
+
+    'table' => [
+        'total'   => '合计',
+        'columns' => [
+            'number'          => '编号',
+            'date'            => '日期',
+            'account'         => '科目',
+            'partner'         => '合作伙伴',
+            'label'           => '标签',
+            'reference'       => '编号',
+            'journal'         => '日记账',
+            'debit'           => '借方',
+            'credit'          => '贷方',
+            'balance'         => '余额',
+            'currency'        => '货币',
+            'company'         => '公司',
+            'status'          => '状态',
+            'amount-currency' => '货币金额',
+            'amount-residual' => '剩余金额',
+            'reconciled'      => '已核销',
+            'due-date'        => '到期日',
+        ],
+
+        'groups' => [
+            'journal-entry' => '记账凭证',
+            'account'       => '科目',
+            'partner'       => '合作伙伴',
+            'journal'       => '日记账',
+            'date'          => '日期',
+            'invoice-date'  => '发票日期',
+            'matching'      => '匹配',
+            'status'        => '状态',
+            'company'       => '公司',
+        ],
+
+        'filters' => [
+            'number'          => '编号',
+            'label'           => '标签',
+            'reference'       => '编号',
+            'matching-number' => '匹配编号',
+            'account'         => '科目',
+            'partner'         => '合作伙伴',
+            'journal'         => '日记账',
+            'currency'        => '货币',
+            'company'         => '公司',
+            'date'            => '日期',
+            'invoice-date'    => '发票日期',
+            'due-date'        => '到期日',
+            'discount-date'   => '折扣日期',
+            'debit'           => '借方',
+            'credit'          => '贷方',
+            'balance'         => '余额',
+            'amount-currency' => '货币金额',
+            'amount-residual' => '剩余金额',
+            'quantity'        => '数量',
+            'price-unit'      => '价格单位',
+            'discount'        => '折扣',
+            'reconciled'      => '已核销',
+            'imported'        => '已导入',
+            'down-payment'    => '预付款',
+            'created-at'      => '创建时间',
+            'updated-at'      => '更新时间',
+        ],
+
+        'saved-filters' => [
+            'label'         => '已保存的筛选条件',
+            'unposted'      => '未过账',
+            'posted'        => '已过账',
+            'to-check'      => '待检查',
+            'unreconciled'  => '未对账',
+            'with-residual' => '有余量',
+            'sales'         => '销售',
+            'purchases'     => '采购',
+            'bank'          => '银行',
+            'cash'          => '现金',
+            'credit'        => '贷方',
+            'miscellaneous' => '其他',
+            'payable'       => '应付',
+            'receivable'    => '应收',
+            'pl-accounts'   => '损益科目',
+        ],
+
+        'toolbar-actions' => [
+            'export' => [
+                'label' => '导出',
+            ],
+        ],
+    ],
+];

@@ -1,0 +1,63 @@
+<?php
+
+return [
+    'locations' => [
+        'physical'                => '实体库位',
+        'partners'                => '合作伙伴',
+        'virtual'                 => '虚拟库位',
+        'vendors'                 => '供应商',
+        'customers'               => '客户',
+        'inter-company-transit'   => '公司间在途',
+        'inter-warehouse-transit' => '仓库间在途',
+        'inventory-adjustment'    => '库存调整',
+        'production'              => '生产',
+        'scrap'                   => '报废',
+        'stock'                   => '库存',
+        'input'                   => '输入',
+        'quality-control'         => '质量控制',
+        'output'                  => '产出',
+        'packing-zone'            => '打包区',
+    ],
+
+    'operation-types' => [
+        'receipts'           => '入库单',
+        'delivery-orders'    => '出库单',
+        'pick'               => '拣货',
+        'pack'               => '打包',
+        'quality-control'    => '质量控制',
+        'storage'            => '存储',
+        'internal-transfers' => '内部调拨',
+        'cross-dock'         => '越库配送',
+        'dropship'           => '直运',
+    ],
+
+    'routes' => [
+        'mto'                   => '按订单补货 (MTO)',
+        'reception-one-step'    => ':warehouse：1 步收货（入库）',
+        'reception-two-steps'   => ':warehouse：2 步收货（入库区 + 库存）',
+        'reception-three-steps' => ':warehouse：3 步收货（入库区 + 质量检查 + 库存）',
+        'delivery-one-step'     => ':warehouse：1 步交付（发货）',
+        'delivery-two-steps'    => ':warehouse：2 步交付（拣货 + 发货）',
+        'delivery-three-steps'  => ':warehouse：3 步交付（拣货 + 打包 + 发货）',
+        'crossdock'             => ':warehouse：越库配送',
+        'buy'                   => '购买',
+        'dropship'              => '直运',
+    ],
+
+    'rules' => [
+        'vendors-stock'         => ':code：供应商 → 库存',
+        'stock-customers'       => ':code：库存 → 客户',
+        'vendors-customers'     => ':code：供应商 → 客户',
+        'input-output'          => ':code：入库 → 出库',
+        'stock-customers-mto'   => ':code：库存 → 客户（按单生产）',
+        'input-quality-control' => ':code：入库 → 质量控制',
+        'quality-control-stock' => ':code：质量控制 → 库存',
+        'stock-customers-pick'  => ':code：库存 → 客户',
+        'packing-zone-output'   => ':code：打包区 → 出库',
+        'output-customers'      => ':code：出库 → 客户',
+        'input-stock'           => ':code：入库 → 库存',
+        'buy-customers'         => ':code：False → 客户',
+        'buy'                   => ':code：库存（采购）',
+        'dropship'              => '供应商 → 客户',
+    ],
+];

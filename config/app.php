@@ -141,6 +141,12 @@ return [
             'flag'   => 'fr',
             'rtl'    => false,
         ],
+        'zh_CN' => [
+            'label'  => 'Chinese (Simplified)',
+            'native' => '简体中文',
+            'flag'   => 'cn',
+            'rtl'    => false,
+        ],
     ],
 
     /*

@@ -1,0 +1,26 @@
+<?php
+
+return [
+    'title'                  => '每日销售报告 :config',
+    'session'                => '会话 ID：:session',
+    'as-of'                  => '截至 :date',
+    'sales'                  => '销售',
+    'refunds'                => '退款',
+    'taxes-on-sales'         => '销售税',
+    'taxes-on-refunds'       => '退款税',
+    'total'                  => '合计',
+    'discount'               => '折扣：:percent%',
+    'payments'               => '付款',
+    'discounts'              => '折扣',
+    'number-of-discounts'    => '折扣数量',
+    'amount-of-discounts'    => '折扣金额',
+    'invoices'               => '发票',
+    'order'                  => '订单 :order',
+    'session-control'        => '会话控制',
+    'number-of-transactions' => '交易数量',
+    'name'                   => '名称',
+    'expected'               => '预期',
+    'opening-note'           => '会话开业备注：',
+    'closing-note'           => '场次关闭备注：',
+    'filename'               => '每日销售报告',
+];

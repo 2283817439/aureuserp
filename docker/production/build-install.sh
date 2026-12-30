@@ -40,6 +40,7 @@ php artisan key:generate --force --no-interaction
 
 echo "[build-install] Installing AureusERP (migrations, seeders, roles, admin)..."
 php artisan erp:install --force --no-interaction \
+    --country=CN --currency=CNY \
     --admin-name="$ADMIN_NAME" \
     --admin-email="$ADMIN_EMAIL" \
     --admin-password="$ADMIN_PASSWORD"

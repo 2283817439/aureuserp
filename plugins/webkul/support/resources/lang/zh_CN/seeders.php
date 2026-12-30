@@ -1,0 +1,41 @@
+<?php
+
+return [
+    'uom-categories' => [
+        'unit'         => '单位',
+        'weight'       => '重量',
+        'working-time' => '工作时间',
+        'length'       => '长度 / 距离',
+        'surface'      => '表面',
+        'volume'       => '体积',
+    ],
+
+    'uoms' => [
+        'units'    => '单位',
+        'dozens'   => '打',
+        'kg'       => 'kg',
+        'g'        => 'g',
+        't'        => 't',
+        'lb'       => 'lb',
+        'oz'       => 'oz',
+        'days'     => '天',
+        'hours'    => '小时',
+        'm'        => 'm',
+        'mm'       => 'mm',
+        'km'       => 'km',
+        'cm'       => 'cm',
+        'in'       => 'in',
+        'ft'       => 'ft',
+        'yd'       => '码',
+        'mi'       => 'mi',
+        'm2'       => 'm²',
+        'ft2'      => 'ft²',
+        'l'        => 'L',
+        'm3'       => 'm³',
+        'fl-oz-us' => 'fl oz（US）',
+        'qt-us'    => 'qt (US)',
+        'gal-us'   => 'gal（US）',
+        'in3'      => 'in³',
+        'ft3'      => 'ft³',
+    ],
+];
