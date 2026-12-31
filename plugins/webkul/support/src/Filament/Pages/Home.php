@@ -18,6 +18,12 @@ class Home extends Page
         return '/';
     }
 
+    public function mount(): void
+    {
+        // 星河 ERP 界面当首页：后台首页不再显示应用网格，直接进星河主界面
+        $this->redirect('/xinghe');
+    }
+
     public function getTitle(): string
     {
         return __('support::filament/pages/home.title');
