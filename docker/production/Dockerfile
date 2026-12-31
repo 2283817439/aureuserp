@@ -84,7 +84,14 @@ COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 
 WORKDIR /var/www/aureuserp
 
-RUN git clone --depth 1 --branch ${APP_REF} ${REPO_URL} . \
+# Cache-bust for the code layer only: pass the current commit when building,
+# e.g. --build-arg APP_COMMIT=$(git rev-parse --short HEAD). Changing this
+# value re-runs clone/composer/npm below while apt/php/node layers above
+# stay cached. Without it, Docker reuses the first clone forever and new
+# commits never enter the image.
+ARG APP_COMMIT=unknown
+RUN --mount=type=cache,target=/root/.composer/cache echo "Building ${REPO_URL} @ ${APP_REF} (${APP_COMMIT})" \
+    && git clone --depth 1 --branch ${APP_REF} ${REPO_URL} . \
     && composer config -g repo.packagist composer https://mirrors.aliyun.com/composer/ \
     && composer install \
         --no-dev \
@@ -92,7 +99,7 @@ RUN git clone --depth 1 --branch ${APP_REF} ${REPO_URL} . \
         --prefer-dist \
         --optimize-autoloader \
         --no-scripts \
-    && rm -rf .git /root/.composer/cache
+    && rm -rf .git
 
 RUN cp .env.example .env \
     && sed -i 's/^APP_DEBUG=.*/APP_DEBUG=false/' .env \
@@ -109,11 +116,11 @@ RUN cp .env.example .env \
     && sed -i 's/^# *DB_PASSWORD=.*/DB_PASSWORD=aureus/' .env \
     && sed -i 's|^APP_URL=.*|APP_URL=http://localhost|' .env
 
-RUN npm config set registry https://registry.npmmirror.com \
+RUN --mount=type=cache,target=/root/.npm npm config set registry https://registry.npmmirror.com \
     && npm config set replace-registry-host always \
     && npm ci --no-audit --no-fund \
     && npm run build \
-    && rm -rf node_modules /root/.npm \
+    && rm -rf node_modules \
     && php artisan package:discover --ansi \
     && php artisan filament:assets \
     && php artisan vendor:publish --tag=laravel-assets --force --ansi
