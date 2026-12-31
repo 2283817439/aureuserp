@@ -16,6 +16,7 @@ use Webkul\Support\Filament\Clusters\Settings;
 use Webkul\Website\Enums\ContactFormAction;
 use Webkul\Website\Services\ContactFormHandler;
 use Webkul\Website\Settings\ContactSettings;
+use Webkul\Support\Enums\NavigationGroup;
 
 class ManageContacts extends SettingsPage
 {
@@ -23,7 +24,7 @@ class ManageContacts extends SettingsPage
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-truck';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Website';
+    protected static string|UnitEnum|null $navigationGroup = NavigationGroup::Website;
 
     protected static ?string $slug = 'website/manage-contacts';
 

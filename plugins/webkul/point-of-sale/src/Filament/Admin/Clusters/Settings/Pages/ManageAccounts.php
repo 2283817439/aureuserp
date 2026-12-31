@@ -12,6 +12,7 @@ use UnitEnum;
 use Webkul\Account\Models\Account;
 use Webkul\PointOfSale\Settings\AccountSettings;
 use Webkul\Support\Filament\Clusters\Settings;
+use Webkul\Support\Enums\NavigationGroup;
 
 class ManageAccounts extends SettingsPage
 {
@@ -21,7 +22,7 @@ class ManageAccounts extends SettingsPage
 
     protected static ?string $slug = 'point-of-sale/manage-accounts';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Point of Sale';
+    protected static string|UnitEnum|null $navigationGroup = NavigationGroup::PointOfSale;
 
     protected static ?int $navigationSort = 2;
 

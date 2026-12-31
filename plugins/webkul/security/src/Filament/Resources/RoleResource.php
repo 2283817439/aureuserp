@@ -18,6 +18,7 @@ use Filament\Tables\Table;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Lang;
 use Illuminate\Support\Str;
 use Webkul\Security\Filament\Resources\RoleResource\Pages\CreateRole;
 use Webkul\Security\Filament\Resources\RoleResource\Pages\EditRole;
@@ -158,6 +159,13 @@ class RoleResource extends RolesRoleResource
             ->values();
     }
 
+    public static function localizePluginGroup(string $key): string
+    {
+        $transKey = 'security::filament/resources/role.plugin-groups.'.$key;
+
+        return Lang::has($transKey) ? __($transKey) : $key;
+    }
+
     public static function getPluginResources(): ?array
     {
         return once(fn (): array => collect(static::getResources())
@@ -226,7 +234,7 @@ class RoleResource extends RolesRoleResource
                     return;
                 }
 
-                return Section::make($key)
+                return Section::make(static::localizePluginGroup($key))
                     ->collapsible()
                     ->collapsed()
                     ->persistCollapsed()
@@ -267,7 +275,7 @@ class RoleResource extends RolesRoleResource
         return collect(static::getPluginPages())
             ->sortKeys()
             ->map(function ($plugin, $key) {
-                return Section::make($key)
+                return Section::make(static::localizePluginGroup($key))
                     ->collapsible()
                     ->collapsed()
                     ->persistCollapsed()
@@ -296,7 +304,7 @@ class RoleResource extends RolesRoleResource
         return collect(static::getPluginWidgets())
             ->sortKeys()
             ->map(function ($plugin, $key) {
-                return Section::make($key)
+                return Section::make(static::localizePluginGroup($key))
                     ->collapsible()
                     ->collapsed()
                     ->persistCollapsed()

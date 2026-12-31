@@ -1,6 +1,6 @@
 {
     "name": "webkul/plugin-manager",
-    "description": "Plugin Manager for Aureus ERP",
+    "description": "Aureus ERP 插件管理器",
     "authors": [
         {
             "name": "Aureus ERP",

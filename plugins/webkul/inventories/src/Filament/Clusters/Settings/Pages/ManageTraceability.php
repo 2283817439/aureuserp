@@ -15,6 +15,7 @@ use Webkul\Inventory\Filament\Clusters\Products\Resources\LotResource;
 use Webkul\Inventory\Models\Product;
 use Webkul\Inventory\Settings\TraceabilitySettings;
 use Webkul\Support\Filament\Clusters\Settings;
+use Webkul\Support\Enums\NavigationGroup;
 
 class ManageTraceability extends SettingsPage
 {
@@ -24,7 +25,7 @@ class ManageTraceability extends SettingsPage
 
     protected static ?string $slug = 'inventory/manage-traceability';
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Inventory';
+    protected static string|\UnitEnum|null $navigationGroup = NavigationGroup::Inventory;
 
     protected static ?int $navigationSort = 4;
 

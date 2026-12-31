@@ -1,6 +1,6 @@
 {
     "name": "webkul/payments",
-    "description": "",
+    "description": "管理付款和交易",
     "authors": [
         {
             "name": "Aureus ERP",

@@ -10,6 +10,7 @@ use Filament\Schemas\Schema;
 use UnitEnum;
 use Webkul\Product\Settings\ProductSettings;
 use Webkul\Support\Filament\Clusters\Settings;
+use Webkul\Support\Enums\NavigationGroup;
 
 class ManageProducts extends SettingsPage
 {
@@ -19,7 +20,7 @@ class ManageProducts extends SettingsPage
 
     protected static ?string $slug = 'point-of-sale/manage-products';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Point of Sale';
+    protected static string|UnitEnum|null $navigationGroup = NavigationGroup::PointOfSale;
 
     protected static ?int $navigationSort = 4;
 

@@ -1,6 +1,6 @@
 {
     "name": "webkul/accounting",
-    "description": "",
+    "description": "管理会计科目表、日记账和财务分录",
     "authors": [
         {
             "name": "Aureus ERP",

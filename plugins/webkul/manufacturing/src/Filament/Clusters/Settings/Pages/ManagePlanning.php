@@ -8,6 +8,7 @@ use Filament\Pages\SettingsPage;
 use Filament\Schemas\Schema;
 use Webkul\Manufacturing\Settings\PlanningSettings;
 use Webkul\Support\Filament\Clusters\Settings;
+use Webkul\Support\Enums\NavigationGroup;
 
 class ManagePlanning extends SettingsPage
 {
@@ -17,7 +18,7 @@ class ManagePlanning extends SettingsPage
 
     protected static ?string $slug = 'manufacturing/manage-planning';
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Manufacturing';
+    protected static string|\UnitEnum|null $navigationGroup = NavigationGroup::Manufacturing;
 
     protected static ?int $navigationSort = 5;
 

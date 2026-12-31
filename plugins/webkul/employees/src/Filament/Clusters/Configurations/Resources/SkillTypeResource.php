@@ -16,6 +16,7 @@ use Webkul\Employee\Filament\Clusters\Configurations\Resources\SkillTypeResource
 use Webkul\Employee\Filament\Clusters\Configurations\Resources\SkillTypeResource\Schemas\SkillTypeInfolist;
 use Webkul\Employee\Filament\Clusters\Configurations\Resources\SkillTypeResource\Tables\SkillTypesTable;
 use Webkul\Employee\Models\SkillType;
+use Webkul\Support\Enums\NavigationGroup;
 
 class SkillTypeResource extends Resource
 {
@@ -23,7 +24,7 @@ class SkillTypeResource extends Resource
 
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-academic-cap';
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Employee';
+    protected static string|\UnitEnum|null $navigationGroup = NavigationGroup::Employee;
 
     protected static ?int $navigationSort = 1;
 

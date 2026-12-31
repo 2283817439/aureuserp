@@ -1,6 +1,6 @@
 {
     "name": "webkul/point-of-sale",
-    "description": "Point of sale terminal, sessions and orders",
+    "description": "收银终端、班次与订单",
     "authors": [
         {
             "name": "Aureus ERP",

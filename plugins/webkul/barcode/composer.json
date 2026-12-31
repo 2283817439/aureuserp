@@ -1,6 +1,6 @@
 {
     "name": "webkul/barcode",
-    "description": "Barcode operations app for inventory and manufacturing",
+    "description": "用于库存与生产制造的条码操作应用",
     "type": "nativephp-plugin",
     "authors": [
         {

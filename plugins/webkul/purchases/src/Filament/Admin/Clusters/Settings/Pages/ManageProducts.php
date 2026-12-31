@@ -11,6 +11,7 @@ use Illuminate\Support\HtmlString;
 use Webkul\Purchase\Filament\Admin\Clusters\Configurations\Resources\PackagingResource;
 use Webkul\Purchase\Settings\ProductSettings;
 use Webkul\Support\Filament\Clusters\Settings;
+use Webkul\Support\Enums\NavigationGroup;
 
 class ManageProducts extends SettingsPage
 {
@@ -20,7 +21,7 @@ class ManageProducts extends SettingsPage
 
     protected static ?string $slug = 'purchase/manage-products';
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Purchase';
+    protected static string|\UnitEnum|null $navigationGroup = NavigationGroup::Purchase;
 
     protected static ?int $navigationSort = 2;
 

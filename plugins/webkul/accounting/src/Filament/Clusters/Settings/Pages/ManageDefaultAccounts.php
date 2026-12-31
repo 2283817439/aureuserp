@@ -13,6 +13,7 @@ use Webkul\Account\Models\Journal;
 use Webkul\Account\Settings\DefaultAccountSettings;
 use Webkul\Accounting\Filament\Concerns\GatesAccountingSetup;
 use Webkul\Support\Filament\Clusters\Settings;
+use Webkul\Support\Enums\NavigationGroup;
 
 class ManageDefaultAccounts extends SettingsPage
 {
@@ -23,7 +24,7 @@ class ManageDefaultAccounts extends SettingsPage
 
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-user-circle';
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Accounting';
+    protected static string|\UnitEnum|null $navigationGroup = NavigationGroup::Accounting;
 
     protected static ?int $navigationSort = 11;
 

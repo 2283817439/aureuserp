@@ -18,6 +18,7 @@ use Webkul\Accounting\Filament\Concerns\GatesAccountingSetup;
 use Webkul\Accounting\Models\Invoice;
 use Webkul\Support\Filament\Clusters\Settings;
 use Webkul\Support\Models\Country;
+use Webkul\Support\Enums\NavigationGroup;
 
 class ManageTaxes extends SettingsPage
 {
@@ -28,7 +29,7 @@ class ManageTaxes extends SettingsPage
 
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-currency-dollar';
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Accounting';
+    protected static string|\UnitEnum|null $navigationGroup = NavigationGroup::Accounting;
 
     protected static ?int $navigationSort = 9;
 

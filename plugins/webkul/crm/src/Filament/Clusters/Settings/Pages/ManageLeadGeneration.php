@@ -20,6 +20,7 @@ use Webkul\Crm\Models\RevealRule;
 use Webkul\Crm\Services\VisitsToLeads;
 use Webkul\Crm\Settings\CRMSettings;
 use Webkul\Support\Filament\Clusters\Settings;
+use Webkul\Support\Enums\NavigationGroup;
 
 class ManageLeadGeneration extends SettingsPage
 {
@@ -29,7 +30,7 @@ class ManageLeadGeneration extends SettingsPage
 
     protected static ?string $slug = 'crm/manage-lead-generation';
 
-    protected static string|UnitEnum|null $navigationGroup = 'CRM';
+    protected static string|UnitEnum|null $navigationGroup = NavigationGroup::Crm;
 
     protected static ?int $navigationSort = 3;
 

@@ -21,6 +21,7 @@ use Webkul\Crm\Filament\Concerns\HasCRMClusterNavigation;
 use Webkul\Crm\Services\LeadAssignment;
 use Webkul\Crm\Settings\CRMSettings;
 use Webkul\Support\Filament\Clusters\Settings;
+use Webkul\Support\Enums\NavigationGroup;
 
 class ManageCRM extends SettingsPage
 {
@@ -30,7 +31,7 @@ class ManageCRM extends SettingsPage
 
     protected static ?string $slug = 'crm/manage-crm';
 
-    protected static string|UnitEnum|null $navigationGroup = 'CRM';
+    protected static string|UnitEnum|null $navigationGroup = NavigationGroup::Crm;
 
     protected static ?int $navigationSort = 1;
 

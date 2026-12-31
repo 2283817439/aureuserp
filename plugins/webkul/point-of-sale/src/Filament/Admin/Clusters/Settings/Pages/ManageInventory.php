@@ -11,6 +11,7 @@ use UnitEnum;
 use Webkul\PointOfSale\Enums\StockUpdateMode;
 use Webkul\PointOfSale\Settings\InventorySettings;
 use Webkul\Support\Filament\Clusters\Settings;
+use Webkul\Support\Enums\NavigationGroup;
 
 class ManageInventory extends SettingsPage
 {
@@ -20,7 +21,7 @@ class ManageInventory extends SettingsPage
 
     protected static ?string $slug = 'point-of-sale/manage-inventory';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Point of Sale';
+    protected static string|UnitEnum|null $navigationGroup = NavigationGroup::PointOfSale;
 
     protected static ?int $navigationSort = 3;
 

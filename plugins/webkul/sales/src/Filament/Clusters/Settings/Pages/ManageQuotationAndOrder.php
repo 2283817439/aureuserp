@@ -11,6 +11,7 @@ use Filament\Schemas\Schema;
 use UnitEnum;
 use Webkul\Sale\Settings\QuotationAndOrderSettings;
 use Webkul\Support\Filament\Clusters\Settings;
+use Webkul\Support\Enums\NavigationGroup;
 
 class ManageQuotationAndOrder extends SettingsPage
 {
@@ -20,7 +21,7 @@ class ManageQuotationAndOrder extends SettingsPage
 
     protected static ?string $slug = 'sale/manage-quotation-and-order';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Sales';
+    protected static string|UnitEnum|null $navigationGroup = NavigationGroup::Sale;
 
     protected static ?int $navigationSort = 2;
 

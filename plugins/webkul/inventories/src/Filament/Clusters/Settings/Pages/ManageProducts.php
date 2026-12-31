@@ -11,6 +11,7 @@ use Illuminate\Support\HtmlString;
 use Webkul\Inventory\Filament\Clusters\Configurations\Resources\PackagingResource;
 use Webkul\Product\Settings\ProductSettings;
 use Webkul\Support\Filament\Clusters\Settings;
+use Webkul\Support\Enums\NavigationGroup;
 
 class ManageProducts extends SettingsPage
 {
@@ -20,7 +21,7 @@ class ManageProducts extends SettingsPage
 
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-cube';
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Inventory';
+    protected static string|\UnitEnum|null $navigationGroup = NavigationGroup::Inventory;
 
     protected static ?int $navigationSort = 2;
 

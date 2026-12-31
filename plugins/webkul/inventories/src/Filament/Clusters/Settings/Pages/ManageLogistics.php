@@ -10,6 +10,7 @@ use Webkul\Inventory\Enums;
 use Webkul\Inventory\Models\OperationType;
 use Webkul\Inventory\Settings\LogisticSettings;
 use Webkul\Support\Filament\Clusters\Settings;
+use Webkul\Support\Enums\NavigationGroup;
 
 class ManageLogistics extends SettingsPage
 {
@@ -19,7 +20,7 @@ class ManageLogistics extends SettingsPage
 
     protected static ?string $slug = 'inventory/manage-logistics';
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Inventory';
+    protected static string|\UnitEnum|null $navigationGroup = NavigationGroup::Inventory;
 
     protected static ?int $navigationSort = 5;
 

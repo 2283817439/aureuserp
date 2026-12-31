@@ -11,6 +11,7 @@ use UnitEnum;
 use Webkul\Account\Enums\InvoicePolicy;
 use Webkul\Sale\Settings\InvoiceSettings;
 use Webkul\Support\Filament\Clusters\Settings;
+use Webkul\Support\Enums\NavigationGroup;
 
 class ManageInvoice extends SettingsPage
 {
@@ -20,7 +21,7 @@ class ManageInvoice extends SettingsPage
 
     protected static ?string $slug = 'sale/manage-invoicing';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Sales';
+    protected static string|UnitEnum|null $navigationGroup = NavigationGroup::Sale;
 
     protected static ?int $navigationSort = 2;
 

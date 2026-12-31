@@ -1,6 +1,6 @@
 {
     "name": "webkul/fields",
-    "description": "",
+    "description": "为资源添加自定义字段",
     "authors": [
         {
             "name": "Aureus ERP",

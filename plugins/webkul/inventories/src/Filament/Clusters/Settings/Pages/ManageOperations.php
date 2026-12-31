@@ -13,6 +13,7 @@ use Illuminate\Support\HtmlString;
 use Webkul\Inventory\Filament\Clusters\Products\Resources\PackageResource;
 use Webkul\Inventory\Settings\OperationSettings;
 use Webkul\Support\Filament\Clusters\Settings;
+use Webkul\Support\Enums\NavigationGroup;
 
 class ManageOperations extends SettingsPage
 {
@@ -22,7 +23,7 @@ class ManageOperations extends SettingsPage
 
     protected static ?string $slug = 'inventory/manage-operations';
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Inventory';
+    protected static string|\UnitEnum|null $navigationGroup = NavigationGroup::Inventory;
 
     protected static ?int $navigationSort = 1;
 

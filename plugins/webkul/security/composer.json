@@ -1,6 +1,6 @@
 {
     "name": "webkul/security",
-    "description": "",
+    "description": "角色、权限与访问控制",
     "authors": [
         {
             "name": "Aureus ERP",

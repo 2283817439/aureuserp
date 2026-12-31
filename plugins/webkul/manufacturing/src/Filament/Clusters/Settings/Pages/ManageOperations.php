@@ -13,6 +13,7 @@ use Illuminate\Support\HtmlString;
 use Webkul\Manufacturing\Filament\Clusters\Configurations\Resources\WorkCenterResource;
 use Webkul\Manufacturing\Settings\OperationSettings;
 use Webkul\Support\Filament\Clusters\Settings;
+use Webkul\Support\Enums\NavigationGroup;
 
 class ManageOperations extends SettingsPage
 {
@@ -22,7 +23,7 @@ class ManageOperations extends SettingsPage
 
     protected static ?string $slug = 'manufacturing/manage-operations';
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Manufacturing';
+    protected static string|\UnitEnum|null $navigationGroup = NavigationGroup::Manufacturing;
 
     protected static ?int $navigationSort = 1;
 

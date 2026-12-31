@@ -4,7 +4,7 @@ return [
     'navigation' => [
         'dashboard'     => '仪表板',
         'contact'       => '联系人',
-        'crm'           => 'CRM',
+        'crm'           => '客户关系',
         'sale'          => '销售',
         'purchase'      => '采购',
         'invoice'       => '发票',

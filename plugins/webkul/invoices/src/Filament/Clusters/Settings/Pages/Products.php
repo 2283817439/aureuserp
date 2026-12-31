@@ -8,6 +8,7 @@ use Filament\Pages\SettingsPage;
 use Filament\Schemas\Schema;
 use Webkul\Product\Settings\ProductSettings;
 use Webkul\Support\Filament\Clusters\Settings;
+use Webkul\Support\Enums\NavigationGroup;
 
 class Products extends SettingsPage
 {
@@ -15,7 +16,7 @@ class Products extends SettingsPage
 
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-cube';
 
-    protected static string|\UnitEnum|null $navigationGroup = 'Invoices';
+    protected static string|\UnitEnum|null $navigationGroup = NavigationGroup::Invoice;
 
     protected static ?int $navigationSort = 1;
 
