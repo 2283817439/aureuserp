@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>星河 ERP</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%235271ef%22/><text x=%2232%22 y=%2244%22 text-anchor=%22middle%22 font-size=%2238%22 fill=%22white%22>星</text></svg>" />
+  <link rel="stylesheet" href="/xinghe/styles.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">星</div>
+      <div>
+        <strong>星河 ERP</strong>
+        <span>企业管理平台</span>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <button class="nav-item active" data-view="dashboard">
+        <span class="nav-icon">⌂</span><span>工作台</span>
+      </button>
+      <div class="nav-label">业务管理</div>
+      <button class="nav-item" data-view="purchase"><span class="nav-icon">▣</span><span>采购管理</span><b class="nav-badge">8</b></button>
+      <button class="nav-item" data-view="sales"><span class="nav-icon">◇</span><span>销售管理</span></button>
+      <button class="nav-item" data-view="inventory"><span class="nav-icon">▤</span><span>库存管理</span></button>
+      <button class="nav-item" data-view="quality"><span class="nav-icon">✓</span><span>质量检验</span></button>
+      <button class="nav-item" data-view="warehouse"><span class="nav-icon">▣</span><span>PDA上架 / 移库</span></button>
+      <button class="nav-item" data-view="operations"><span class="nav-icon">⇄</span><span>盘点与跨仓调拨</span></button>
+      <button class="nav-item" data-view="finance"><span class="nav-icon">¥</span><span>财务管理</span></button>
+      <button class="nav-item" data-view="production"><span class="nav-icon">⚙</span><span>生产管理</span></button>
+      <div class="nav-label">组织运营</div>
+      <button class="nav-item" data-view="hr"><span class="nav-icon">♙</span><span>人力资源</span></button>
+      <button class="nav-item" data-view="projects"><span class="nav-icon">▱</span><span>项目管理</span></button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="nav-item"><span class="nav-icon">⚙</span><span>系统设置</span></button>
+      <div class="storage">
+        <div class="storage-head"><span>存储空间</span><strong>68%</strong></div>
+        <div class="storage-bar"><i></i></div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="mobile-menu" aria-label="打开菜单">☰</button>
+      <div class="search"><span>⌕</span><input id="globalSearch" placeholder="搜索客户、订单、商品…" /><kbd>⌘ K</kbd></div>
+      <div class="top-actions">
+        <button class="api-status disconnected" id="apiConnectBtn" type="button">连接中…</button>
+        <button class="icon-btn" id="notificationBtn" aria-label="通知">♢<i></i></button>
+        <button class="icon-btn" aria-label="帮助">?</button>
+        <div class="user">
+          <div class="avatar">林</div>
+          <div class="user-copy"><strong>林晓</strong><span>超级管理员</span></div>
+          <span class="chevron">⌄</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">2026年12月31日，星期四</p>
+          <h1 id="pageTitle">早上好，林晓</h1>
+          <p class="subtitle" id="pageSubtitle">今天有 12 项待办事项需要您关注。</p>
+        </div>
+        <div class="head-actions">
+          <button class="secondary-btn" id="dateBtn"><span>▣</span> 本月 <b>⌄</b></button>
+          <button class="primary-btn" id="createBtn"><span>＋</span> 新建业务 <b>⌄</b></button>
+        </div>
+      </div>
+
+      <div id="dashboardPanels">
+      <section class="metric-grid">
+        <article class="metric-card">
+          <div class="metric-top"><span class="metric-icon blue">¥</span><span class="trend up">↗ 12.5%</span></div>
+          <p>本月销售额</p>
+          <h2>¥ 2,846,580</h2>
+          <div class="metric-foot"><span>环比上月</span><strong>+316,420</strong></div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-top"><span class="metric-icon purple">↗</span><span class="trend up">↗ 8.2%</span></div>
+          <p>本月净利润</p>
+          <h2>¥ 684,320</h2>
+          <div class="metric-foot"><span>利润率</span><strong>24.0%</strong></div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-top"><span class="metric-icon orange">▣</span><span class="trend down">↘ 3.1%</span></div>
+          <p>库存总值</p>
+          <h2>¥ 1,526,900</h2>
+          <div class="metric-foot"><span>库存周转</span><strong>4.8 次</strong></div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-top"><span class="metric-icon green">✓</span><span class="trend up">↗ 5.6%</span></div>
+          <p>客户回款率</p>
+          <h2>92.8%</h2>
+          <div class="metric-foot"><span>应收账款</span><strong>¥ 458,200</strong></div>
+        </article>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="panel chart-panel">
+          <div class="panel-head">
+            <div><h3>经营趋势</h3><p>销售额与净利润统计</p></div>
+            <div class="chart-legend"><span><i class="sales-dot"></i>销售额</span><span><i class="profit-dot"></i>净利润</span></div>
+          </div>
+          <div class="chart-wrap">
+            <div class="y-labels"><span>300万</span><span>200万</span><span>100万</span><span>0</span></div>
+            <svg class="line-chart" viewBox="0 0 700 240" preserveAspectRatio="none" role="img" aria-label="经营趋势折线图">
+              <g class="grid-lines">
+                <line x1="0" y1="20" x2="700" y2="20"/><line x1="0" y1="92" x2="700" y2="92"/>
+                <line x1="0" y1="164" x2="700" y2="164"/><line x1="0" y1="236" x2="700" y2="236"/>
+              </g>
+              <path class="area" d="M0,190 C55,178 65,130 118,142 C170,154 182,108 234,116 C290,126 305,78 350,94 C405,112 425,70 468,82 C520,96 552,52 582,62 C625,74 660,34 700,42 L700,236 L0,236 Z"/>
+              <path class="sales-line" d="M0,190 C55,178 65,130 118,142 C170,154 182,108 234,116 C290,126 305,78 350,94 C405,112 425,70 468,82 C520,96 552,52 582,62 C625,74 660,34 700,42"/>
+              <path class="profit-line" d="M0,218 C55,210 68,196 118,201 C170,206 190,180 234,186 C288,192 310,162 350,170 C405,182 428,148 468,154 C520,164 548,138 582,144 C626,152 660,118 700,126"/>
+              <g class="x-labels"><text x="0" y="238">1月</text><text x="112" y="238">2月</text><text x="228" y="238">3月</text><text x="344" y="238">4月</text><text x="460" y="238">5月</text><text x="576" y="238">6月</text><text x="682" y="238">7月</text></g>
+            </svg>
+          </div>
+        </article>
+
+        <article class="panel todo-panel">
+          <div class="panel-head"><div><h3>待办事项</h3><p>需要您处理的事务</p></div><button class="text-btn">全部 <span>›</span></button></div>
+          <div class="todo-list">
+            <button class="todo-item"><span class="todo-icon red">审</span><div><strong>采购单待审批</strong><small>北京科技采购部 · 12分钟前</small></div><b class="count">3</b></button>
+            <button class="todo-item"><span class="todo-icon amber">款</span><div><strong>回款确认</strong><small>上海翊智贸易 · 28分钟前</small></div><b class="count">5</b></button>
+            <button class="todo-item"><span class="todo-icon blue">库</span><div><strong>库存盘点异常</strong><small>华东仓库 · 1小时前</small></div><b class="count">2</b></button>
+            <button class="todo-item"><span class="todo-icon green">合</span><div><strong>合同即将到期</strong><small>深圳云创科技 · 2小时前</small></div><b class="count">2</b></button>
+          </div>
+        </article>
+      </section>
+
+      <section class="bottom-grid">
+        <article class="panel orders-panel">
+          <div class="panel-head"><div><h3>最近订单</h3><p>最新销售与采购订单</p></div><button class="text-btn">查看全部 <span>›</span></button></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>订单编号</th><th>客户/供应商</th><th>类型</th><th>金额</th><th>状态</th><th>日期</th></tr></thead>
+              <tbody>
+                <tr><td><strong>XS-20261231-0086</strong></td><td><div class="company"><span class="mini-logo blue-logo">云</span><div>深圳云创科技<small>张经理</small></div></div></td><td>销售订单</td><td><strong>¥186,500</strong></td><td><span class="status success">已完成</span></td><td>12-31</td></tr>
+                <tr><td><strong>CG-20261231-0124</strong></td><td><div class="company"><span class="mini-logo orange-logo">华</span><div>华东精密制造<small>李总监</small></div></div></td><td>采购订单</td><td><strong>¥98,320</strong></td><td><span class="status progress">进行中</span></td><td>12-31</td></tr>
+                <tr><td><strong>XS-20261230-0085</strong></td><td><div class="company"><span class="mini-logo green-logo">翊</span><div>上海翊智贸易<small>王主管</small></div></div></td><td>销售订单</td><td><strong>¥246,800</strong></td><td><span class="status pending">待确认</span></td><td>12-30</td></tr>
+                <tr><td><strong>CG-20261230-0123</strong></td><td><div class="company"><span class="mini-logo purple-logo">智</span><div>杭州智行电子<small>陈采购</small></div></div></td><td>采购订单</td><td><strong>¥72,680</strong></td><td><span class="status success">已完成</span></td><td>12-30</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel inventory-panel">
+          <div class="panel-head"><div><h3>库存预警</h3><p>需要及时补货的商品</p></div><button class="text-btn">查看全部 <span>›</span></button></div>
+          <div class="inventory-list">
+            <div class="inventory-item"><div class="product-icon laptop">PC</div><div class="inventory-copy"><strong>商务笔记本 X15</strong><small>SKU: LN-X15-001</small><div class="stock-bar"><i style="width:18%"></i></div></div><div class="stock-count"><strong>18</strong><span>安全库存 80</span></div></div>
+            <div class="inventory-item"><div class="product-icon printer">PR</div><div class="inventory-copy"><strong>激光打印机 L90</strong><small>SKU: PR-L90-028</small><div class="stock-bar"><i style="width:28%"></i></div></div><div class="stock-count"><strong>7</strong><span>安全库存 25</span></div></div>
+            <div class="inventory-item"><div class="product-icon camera">CA</div><div class="inventory-copy"><strong>网络摄像头 C8</strong><small>SKU: CA-C8-042</small><div class="stock-bar"><i style="width:35%"></i></div></div><div class="stock-count"><strong>42</strong><span>安全库存 120</span></div></div>
+          </div>
+        </article>
+      </section>
+      </div>
+
+      <section id="receivingView" class="receiving-view" hidden>
+        <div class="receiving-intro">
+          <div class="intro-icon">↓</div>
+          <div><strong>采购到货 · 收货入库</strong><p>登记到货数量和生产批次，系统自动换算袋数、整托及零头托。</p></div>
+          <span class="step-tag"><i>1</i> 到货信息 <b>—</b> <i>2</i> 批次与建托 <b>—</b> <i>3</i> 确认入库</span>
+        </div>
+
+        <div class="receiving-columns">
+          <div class="receiving-main">
+            <article class="panel form-panel">
+              <div class="section-title"><span class="title-number">01</span><div><h3>到货信息</h3><p>选择采购订单并填写本次实际到货数量</p></div></div>
+              <div class="form-grid">
+                <label class="field"><span>采购订单 <b>*</b></span><select id="purchaseOrder"><option value="CG-20261231-0124">CG-20261231-0124 · 华东鲜品供应链</option><option value="CG-20261229-0118">CG-20261229-0118 · 北方食品贸易</option></select></label>
+                <label class="field"><span>收货仓库 <b>*</b></span><select id="warehouse"><option value="FG-COLD">华东冷链仓 · 上海</option><option value="FG-ROOM">成品常温仓</option><option value="FL-ROOM">辅料常温仓</option></select></label>
+                <label class="field"><span>产品名称 <b>*</b></span><select id="productName"><option value="FG-2001" data-code="FG-2001" data-class="FG" data-weight="20" data-case="1" data-capacity="64">冷冻鸡肉（鸡胸肉）</option><option value="FG-1001" data-code="FG-1001" data-class="FG" data-weight="1.8" data-case="6" data-capacity="48">番茄鸡风味调味料</option><option value="FL-4102" data-code="FL-4102" data-class="FL" data-weight="25" data-case="1" data-capacity="8">白胡椒粉（辅料）</option></select></label>
+                <label class="field"><span>供应商</span><input id="supplierName" value="华东鲜品供应链有限公司" /></label>
+                <label class="field"><span>本次到货重量 <b>*</b></span><div class="input-unit"><input id="arrivalWeight" type="number" min="0.01" step="any" value="30000" /><select id="weightUnit"><option value="kg">kg</option><option value="ton" selected>吨</option></select></div></label>
+                <label class="field"><span>到货箱数</span><div class="input-unit"><input id="boxCount" type="number" min="0" step="1" value="1500" /><span class="unit-label">箱</span></div></label>
+                <label class="field"><span>单袋净重（产品规格） <b>*</b></span><div class="input-unit"><input id="bagWeight" type="number" min="0.01" step="any" value="20" /><span class="unit-label">kg/袋</span></div></label>
+                <label class="field"><span>每箱袋数</span><div class="input-unit"><input id="bagsPerBox" type="number" min="1" step="1" value="1" /><span class="unit-label">袋/箱</span></div></label>
+                <label class="field"><span>每托装袋数 <b>*</b></span><div class="input-unit"><input id="bagsPerPallet" type="number" min="1" step="1" value="64" /><span class="unit-label">袋/托</span></div></label>
+              </div>
+              <div class="calculation-strip">
+                <span class="calc-mark">i</span><span>装箱数仅作收货核对；建托数量根据<strong>到货重量 ÷ 单袋净重</strong>计算。</span>
+              </div>
+            </article>
+
+            <article class="panel form-panel batch-panel">
+              <div class="section-title"><span class="title-number">02</span><div><h3>生产批次与托盘</h3><p>批次用于追溯；同批次到货将提示已有库存</p></div></div>
+              <div class="form-grid batch-grid">
+                <label class="field"><span>生产批次号 <b>*</b></span><input id="batchNumber" value="PC-20261218-A" /></label>
+                <label class="field"><span>生产日期</span><input id="productionDate" type="date" value="2026-12-18" /></label>
+                <label class="field"><span>保质期至</span><input id="expiryDate" type="date" value="2027-12-18" /></label>
+                <label class="field"><span>默认上架库位</span><select id="location"><option value="A-03-02" data-warehouse="FG-COLD">A-03-02 · 冷冻一区</option><option value="A-03-03" data-warehouse="FG-COLD">A-03-03 · 冷冻一区</option><option value="B-01-01" data-warehouse="FG-COLD">B-01-01 · 冷冻二区</option><option value="FG-A-01" data-warehouse="FG-ROOM">FG-A-01 · 成品常温区</option><option value="FL-B-01" data-warehouse="FL-ROOM">FL-B-01 · 常温干燥</option></select></label>
+              </div>
+
+              <div id="batchMatch" class="batch-match">
+                <div class="match-heading"><span class="match-icon">↻</span><div><strong>发现相同生产批次</strong><small>此批次已有库存记录，请核对后选择托盘处理方式。</small></div><span class="match-pill">批次匹配</span></div>
+                <div class="batch-facts">
+                  <div><span>上次累计入库</span><strong id="priorQuantity">356 袋 <small>· 7 托</small></strong></div>
+                  <div><span>已有库位</span><strong id="batchLocation">—</strong></div>
+                  <div><span>托盘状态</span><strong id="batchPalletStatus">—</strong></div>
+                </div>
+                <div class="pallet-choice">
+                  <label class="choice-card selected" id="mergeChoice"><input type="radio" name="palletChoice" value="merge" checked /><span class="radio-dot"></span><span><strong>合托到已有零头托</strong><small id="mergeChoiceDetail">优先补满同批次、同规格零头托</small></span><b class="choice-check">✓</b></label>
+                  <label class="choice-card" id="newPalletChoice"><input type="radio" name="palletChoice" value="new" /><span class="radio-dot"></span><span><strong>新建托盘</strong><small>本次到货单独建托，不与已有库存合并</small></span><b class="choice-check">✓</b></label>
+                </div>
+              </div>
+              <div id="newBatchNote" class="new-batch-note" hidden>该生产批次暂无历史入库记录，本次将按新批次建托。</div>
+            </article>
+          </div>
+
+          <aside class="panel pallet-summary">
+            <div class="summary-head"><div><h3>建托计算</h3><p>根据当前填写内容实时计算</p></div><span class="live-dot">实时</span></div>
+            <div class="summary-product"><span class="chicken-mark">鸡</span><div><strong id="summaryProductName">冷冻鸡肉（鸡胸肉）</strong><small id="summaryLot">批次 PC-20261218-A</small></div></div>
+            <div class="quantity-total"><span>本次到货</span><strong id="totalWeightDisplay">30,000 <small>kg</small></strong><div id="quantitySubtext">1,500 箱 · 20 kg/袋</div></div>
+            <div class="pallet-numbers">
+              <div><span>可入库袋数</span><strong id="bagCountDisplay">1,500 <small>袋</small></strong></div>
+              <div><span>整托</span><strong id="fullPalletDisplay">23 <small>托</small></strong></div>
+              <div><span>零头托</span><strong id="partialPalletDisplay">1 <small>托</small></strong><em id="partialDetail">余 28 袋</em></div>
+              <div class="total-pallet"><span>本次新建托盘</span><strong id="totalPalletDisplay">24 <small>托</small></strong></div>
+            </div>
+            <div id="mergePreview" class="merge-preview"><span>↳</span><div>合托后已有零头托：<strong id="mergeDetail">64 / 64 袋（补满）</strong></div></div>
+            <div class="summary-location"><span>本次上架库位</span><strong id="summaryLocation">A-03-02 · 冷冻一区</strong></div>
+            <div class="summary-actions"><button class="draft-btn" id="saveDraft">保存草稿</button><button class="confirm-btn" id="confirmReceipt" disabled>确认收货入库 <span>→</span></button></div>
+            <button class="label-preview-btn" id="previewLabel" disabled>▤ 预览托盘标签</button>
+            <div class="summary-foot"><span>✓</span> 入库确认后将生成托盘标签和库存记录</div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="qualityView" class="quality-view" hidden>
+        <div class="quality-intro">
+          <div class="intro-icon quality-icon">✓</div>
+          <div><strong>入库质量检验</strong><p>仅待检托盘可放行或拒收；新增货物合入托盘后将重新进入待检状态。</p></div>
+        </div>
+        <div class="quality-controls panel">
+          <div><span>待检托盘</span><strong id="qualityPendingCount">—</strong><small>最多显示最新 100 托</small></div>
+          <button class="secondary-btn" id="refreshQuality" type="button">刷新列表</button>
+        </div>
+        <div class="quality-tabs">
+          <button class="active" data-quality-tab="pending" type="button">待检队列 <b id="qualityTabCount">0</b></button>
+          <button data-quality-tab="history" type="button">检验记录</button>
+          <label>检验员<input id="qualityInspector" value="林晓" maxlength="120" /></label>
+        </div>
+        <div id="qualityNotice" class="quality-notice" hidden></div>
+        <div id="qualityPendingList" class="quality-list"></div>
+        <div id="qualityHistoryList" class="quality-list" hidden></div>
+      </section>
+
+      <section id="palletLocationView" class="pallet-location-view" hidden>
+        <div class="quality-intro">
+          <div class="intro-icon location-icon">▣</div>
+          <div><strong>PDA 扫码上架 / 移库</strong><p>先扫描托盘标签，再扫描同一仓库的目标库位条码；支持 PDA 键盘模拟扫描。</p></div>
+        </div>
+        <article class="panel movement-panel">
+          <div class="movement-section-head"><span class="title-number">01</span><div><h3>扫描托盘标签</h3><p>扫描后核对当前库位、批次与质量状态</p></div></div>
+          <div class="scan-row">
+            <label class="field"><span>托盘码</span><input id="movementPalletCode" autocomplete="off" placeholder="扫描或输入托盘标签码" /></label>
+            <button id="loadMovementPallet" class="confirm-btn" type="button">读取托盘</button>
+          </div>
+          <div id="movementNotice" class="quality-notice" role="status" hidden></div>
+          <div id="movementPalletDetails" class="movement-pallet-details" hidden>
+            <div class="movement-pallet-heading"><div><strong id="movementProductName"></strong><small id="movementPalletBatch"></small></div><span id="movementQualityStatus" class="movement-quality"></span></div>
+            <div class="quality-facts">
+              <div><span>托盘码</span><strong id="movementPalletLabel"></strong></div>
+              <div><span>当前库位</span><strong id="movementCurrentLocation"></strong></div>
+              <div><span>数量</span><strong id="movementPalletQuantity"></strong></div>
+              <div><span>仓库 / 温区</span><strong id="movementWarehouse"></strong></div>
+            </div>
+            <div class="movement-section-head"><span class="title-number">02</span><div><h3>扫描目标库位</h3><p>仅允许同一仓库内的库位移动</p></div></div>
+            <div class="scan-row target-scan-row">
+              <label class="field"><span>目标库位码</span><input id="movementTargetLocation" list="movementLocationOptions" autocomplete="off" placeholder="扫描库位条码" disabled /></label>
+              <datalist id="movementLocationOptions"></datalist>
+              <label class="field"><span>操作员</span><input id="movementOperator" maxlength="120" value="林晓" /></label>
+              <button id="confirmPalletMovement" class="confirm-btn" type="button" disabled>确认上架 / 移库</button>
+            </div>
+          </div>
+        </article>
+        <article class="panel movement-history-panel">
+          <div class="panel-head"><div><h3>最近库位变更</h3><p>扫描托盘后显示该托盘最近 50 条记录</p></div></div>
+          <div id="palletMovementHistory" class="movement-history"><div class="quality-empty">请先扫描托盘标签</div></div>
+        </article>
+      </section>
+
+      <section id="inventoryOperationsView" class="inventory-operations-view" hidden>
+        <div class="quality-intro">
+          <div class="intro-icon operations-icon">⇄</div>
+          <div><strong>库存盘点与跨仓调拨</strong><p>盲盘按实物数量调整并记录差异；跨仓调拨发出后在途，到达目标仓逐托扫码收货。</p></div>
+        </div>
+        <div class="operations-tabs">
+          <button class="active" data-operations-tab="count" type="button">盲盘</button>
+          <button data-operations-tab="transfer" type="button">跨仓调拨</button>
+        </div>
+        <div id="stockCountPane" class="operations-pane">
+          <article class="panel movement-panel">
+            <div class="movement-section-head"><span class="title-number">01</span><div><h3>扫描托盘开始盲盘</h3><p>盘点前不显示账面袋数；差异过账后记录原数、实数和原因</p></div></div>
+            <div class="scan-row">
+              <label class="field"><span>托盘码</span><input id="countPalletCode" autocomplete="off" placeholder="扫描或输入托盘标签码" /></label>
+              <button id="loadCountPallet" class="confirm-btn" type="button">读取托盘</button>
+            </div>
+            <div id="countNotice" class="quality-notice" role="status" hidden></div>
+            <div id="countPalletDetails" class="movement-pallet-details" hidden>
+              <div class="movement-pallet-heading"><div><strong id="countProductName"></strong><small id="countBatchNumber"></small></div><span id="countQualityStatus" class="movement-quality"></span></div>
+              <div class="quality-facts">
+                <div><span>托盘码</span><strong id="countPalletLabel"></strong></div>
+                <div><span>当前库位</span><strong id="countCurrentLocation"></strong></div>
+                <div><span>满托容量</span><strong id="countPalletCapacity"></strong></div>
+                <div><span>仓库</span><strong id="countWarehouse"></strong></div>
+              </div>
+              <div class="scan-row count-input-row">
+                <label class="field"><span>实盘袋数</span><input id="countPhysicalBags" type="number" min="0" step="1" inputmode="numeric" placeholder="输入实物袋数" /></label>
+                <label class="field"><span>盘点员</span><input id="countOperator" maxlength="120" value="林晓" /></label>
+                <button id="submitStockCount" class="confirm-btn" type="button" disabled>确认盘点并调整</button>
+              </div>
+              <label class="field count-reason-field"><span>差异原因 <small>账实不符时必填</small></span><textarea id="countRemarks" maxlength="500" placeholder="例如：破袋、少货或多货"></textarea></label>
+              <div id="countResult" class="count-result" hidden></div>
+            </div>
+          </article>
+          <article class="panel movement-history-panel">
+            <div class="panel-head"><div><h3>最近盘点记录</h3><p>扫描托盘后显示该托盘最近 50 条记录</p></div></div>
+            <div id="stockCountHistory" class="movement-history"><div class="quality-empty">请先扫描托盘标签</div></div>
+          </article>
+        </div>
+        <div id="warehouseTransferPane" class="operations-pane" hidden>
+          <article class="panel movement-panel">
+            <div class="movement-section-head"><span class="title-number">01</span><div><h3>源仓发出 · 建立在途调拨</h3><p>扫描托盘加入清单；发出后库存转为在途，目标仓收货前不计入在库</p></div></div>
+            <div class="transfer-fields">
+              <label class="field"><span>源仓库</span><select id="transferSourceWarehouse"></select></label>
+              <label class="field"><span>目标仓库</span><select id="transferDestinationWarehouse"></select></label>
+              <label class="field"><span>发货操作员</span><input id="transferDispatcher" maxlength="120" value="林晓" /></label>
+            </div>
+            <div class="scan-row">
+              <label class="field"><span>扫描托盘码</span><input id="transferPalletCode" autocomplete="off" placeholder="扫描后加入调拨清单" /></label>
+              <button id="addTransferPallet" class="secondary-btn" type="button">加入托盘</button>
+            </div>
+            <div id="transferDispatchNotice" class="quality-notice" role="status" hidden></div>
+            <div id="transferPalletList" class="transfer-pallet-list"><div class="quality-empty">尚未添加调拨托盘</div></div>
+            <div class="transfer-submit-row"><span id="transferDispatchResult" role="status"></span><button id="dispatchTransfer" class="confirm-btn" type="button" disabled>确认发出 · 转为在途</button></div>
+          </article>
+          <article class="panel movement-panel">
+            <div class="movement-section-head"><span class="title-number">02</span><div><h3>目标仓收货 · 逐托扫描</h3><p>选择在途调拨单，扫描托盘并扫描目标库位；允许分批收货</p></div></div>
+            <div class="transfer-fields receive-transfer-fields">
+              <label class="field"><span>目标仓库</span><select id="receiveDestinationWarehouse"></select></label>
+              <label class="field"><span>在途调拨单</span><select id="incomingTransferSelect"><option value="">选择调拨单</option></select></label>
+              <label class="field"><span>收货员</span><input id="transferReceiver" maxlength="120" value="王强" /></label>
+            </div>
+            <div id="incomingTransferNotice" class="quality-notice" role="status" hidden></div>
+            <div id="incomingTransferPallets" class="transfer-pallet-list"><div class="quality-empty">当前目标仓没有在途调拨</div></div>
+            <div class="scan-row receive-scan-row">
+              <label class="field"><span>扫描待收托盘码</span><input id="receivePalletCode" autocomplete="off" placeholder="扫描所选调拨单内的托盘" disabled /></label>
+              <label class="field"><span>扫描目标库位码</span><input id="receiveLocationCode" list="receiveLocationOptions" autocomplete="off" placeholder="扫描目标仓库位" disabled /></label>
+              <datalist id="receiveLocationOptions"></datalist>
+              <button id="confirmTransferReceipt" class="confirm-btn" type="button" disabled>确认托盘收货</button>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <div class="modal-head"><h3>新建业务</h3><button id="closeModal">×</button></div>
+      <div class="action-grid">
+        <button><span class="action-icon blue">▣</span><div><strong>采购订单</strong><small>创建新的采购申请</small></div></button>
+        <button><span class="action-icon purple">◇</span><div><strong>销售订单</strong><small>新增客户销售订单</small></div></button>
+        <button id="openReceiving"><span class="action-icon orange">▤</span><div><strong>收货入库</strong><small>登记到货并自动计算托盘</small></div></button>
+        <button><span class="action-icon green">¥</span><div><strong>收款单</strong><small>登记客户回款</small></div></button>
+      </div>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="apiModal">
+    <form class="modal api-modal" id="apiForm">
+      <div class="modal-head"><h3>连接 ERP 后端</h3><button type="button" id="closeApiModal" aria-label="关闭">×</button></div>
+      <div class="api-form-body">
+        <label class="field"><span>API 地址</span><input id="apiBaseUrl" type="url" required value="http://localhost:8080/api/v1" /></label>
+        <label class="field"><span>管理员账号</span><input id="apiUsername" name="username" autocomplete="username" required value="erp-admin" /></label>
+        <label class="field"><span>密码</span><input id="apiPassword" name="password" type="password" autocomplete="current-password" required /></label>
+        <p>账号凭证仅保存在当前页面内存中，关闭或刷新页面后需要重新连接。</p>
+        <div class="api-form-actions"><button type="button" class="draft-btn" id="cancelApiConnect">取消</button><button type="submit" class="confirm-btn" id="submitApiConnect">测试并连接</button></div>
+      </div>
+    </form>
+  </div>
+  <div class="label-backdrop" id="labelBackdrop" hidden>
+    <div class="label-dialog">
+      <div class="label-toolbar"><div><strong>托盘标签预览</strong><small>已入库托盘数据 · 可打印</small></div><div><button id="printLabel">打印标签</button><button id="closeLabel" aria-label="关闭">×</button></div></div>
+      <article class="print-label" id="printLabelContent">
+        <div class="label-topline"><div class="label-brand"><b>盘板</b><span>PANHUB</span></div><div class="label-kind">托盘码 <i>•</i> <strong id="labelClass">成品 FG</strong></div></div>
+        <h2 class="label-pallet-code" id="labelPalletCode">PLT-FG-261231-01</h2>
+        <div class="label-meta"><strong id="labelCreatedAt">建托 2026-12-31 13:48</strong><span>本次处理托数 <b id="labelTotalPallets">1 托</b> · 零头托 <b id="labelPartialSummary">1 托（32 袋）</b></span></div>
+        <div class="label-barcode" id="labelBarcode" aria-label="托盘码条码"></div>
+        <div class="label-code-text" id="labelBarcodeText">PLT-FG-261231-01</div>
+        <div class="label-product">
+          <div class="label-product-heading"><strong id="labelProductName">冷冻鸡肉（鸡胸肉）</strong><span class="label-status" id="labelQuality">已放行</span></div>
+          <div class="label-product-sub"><b id="labelProductCode">FG-2001</b><span id="labelProductSpec">20 kg/袋 · 1 袋/箱</span></div>
+          <div class="label-fields">
+            <div><span>生产日期</span><b id="labelMfgDate">2026-12-18</b></div><div><span>批次</span><b id="labelBatch">PC-20261218-A</b></div><div><span>有效期至</span><b id="labelExpiry">2027-12-18</b></div>
+          </div>
+        </div>
+        <div class="label-pallet-detail"><strong id="labelBagSummary">32 袋 / 640 kg</strong><span id="labelBagMath">32 袋 × 20 kg = 640 kg · 零头托（满托 64 袋）</span></div>
+        <div class="label-storage">
+          <div class="label-qr" id="labelQr" aria-label="托盘信息二维码示意"></div>
+          <div class="label-storage-info"><strong id="labelWarehouseName">成品一库</strong><span>建托库位 · 以扫码为准</span><b id="labelLocation">FG-A-01 · 常温</b><em id="labelQualityDetail">QC-2612-241</em></div>
+        </div>
+        <div class="label-footer"><strong id="labelReceipt">收货 GRN-20261231-0001</strong><span id="labelSupplier">供应商 华东鲜品供应链</span></div>
+      </article>
+    </div>
+  </div>
+  <script src="/xinghe/app.js"></script>
+</body>
+</html>

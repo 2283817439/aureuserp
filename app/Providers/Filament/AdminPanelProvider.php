@@ -11,6 +11,7 @@ use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Navigation\NavigationGroup as FilamentNavigationGroup;
+use Filament\Navigation\NavigationItem;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
@@ -62,6 +63,12 @@ class AdminPanelProvider extends PanelProvider
                 'profile' => Action::make('profile')
                     ->label(fn () => Auth::user()?->name)
                     ->url(fn (): string => Profile::getUrl()),
+            ])
+            ->navigationItems([
+                NavigationItem::make('星河 ERP')
+                    ->url('/xinghe')
+                    ->icon('heroicon-o-squares-2x2')
+                    ->sort(-100),
             ])
             ->navigationGroups(
                 collect(NavigationGroup::cases())->mapWithKeys(
